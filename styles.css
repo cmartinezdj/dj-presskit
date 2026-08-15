@@ -129,14 +129,21 @@ a{color:inherit;text-decoration:none}
   position:relative;min-height:100svh;display:flex;align-items:flex-end;
   padding-bottom:clamp(60px,10vh,120px);overflow:hidden;z-index:2;
 }
-/* Full frame, never cropped — a blurred copy of the same shot fills the edges. */
+/* Full frame, never cropped — a blurred copy of the same shot fills the edges.
+   The photo is nearly square, so on a wide screen it can only be as wide as the
+   viewport is tall. Keeping it centred with a real shadow makes the leftover
+   space read as a deliberate frame instead of dead black. */
 .hero__bg{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;
-  filter:blur(30px) saturate(.55) brightness(.32);transform:scale(1.15);
+  filter:blur(34px) saturate(.7) brightness(.5);transform:scale(1.18);
 }
 .hero__img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:68% 50%;
-  filter:grayscale(.15) contrast(1.06) brightness(1.07);z-index:-2;
+  position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  height:100%;width:auto;max-width:100%;          /* box hugs the photo itself */
+  object-fit:contain;object-position:50% 50%;
+  filter:grayscale(.15) contrast(1.06) brightness(1.07);
+  box-shadow:0 24px 90px rgba(0,0,0,.6);
+  z-index:-2;
 }
 /* Lighter than a full-bleed hero needs — the name block sits mostly over the
    blurred fill, not over the photo. */
@@ -144,6 +151,8 @@ a{color:inherit;text-decoration:none}
   position:absolute;inset:0;z-index:-1;
   background:
     linear-gradient(180deg, rgba(10,9,8,.34) 0%, rgba(10,9,8,.06) 32%, rgba(10,9,8,.6) 80%, var(--bg) 100%),
+    /* Vignette: sinks the blurred margins on wide screens so the eye lands on the photo. */
+    radial-gradient(78% 92% at 50% 45%, transparent 52%, rgba(10,9,8,.62) 100%),
     radial-gradient(120% 80% at 15% 90%, rgba(244,123,32,.18), transparent 55%);
 }
 .hero__content{position:relative;z-index:1}
